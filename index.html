@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theo Studio</title>
+<meta name="claude:search" content="Site de vendas do curso Sua Série 3D com IA, do Theo Studio. Abre com uma parede de cenas animadas em 3D, mostra uma cena se montando ao rolar, tem um gerador de ideias de série, trecho do episódio O Filho Errado e os planos Básico e Completo com compra pela Cakto. Visual de cinema em preto, amarelo e vermelho. Landing page, página de vendas.">
+<meta name="description" content="Aprenda a criar a sua série 3D com IA, da ideia ao episódio postado. 19 aulas em PDF com o processo de O Filho Errado.">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,900;1,900&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav">
+ <a class="brand" href="#topo"><img src="img/avatar.jpg" alt="" width="42" height="42">Theo Studio</a>
+ <nav aria-label="Principal"><a href="#processo">Como funciona</a><a href="#aulas">Aulas</a><a href="#serie">A série</a><a href="#duvidas">Dúvidas</a></nav>
+ <a class="btn sun small" href="#planos">Ver planos</a>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero">
+ <div class="pin">
+  <div class="fallback"></div>
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="title" id="title">
+   <h1>Crie a sua série 3D com IA</h1>
+   <p>Da primeira ideia ao episódio postado, com o mesmo processo usado em O Filho Errado. Você não precisa saber desenhar.</p>
+   <div class="acts"><a class="btn sun" data-buy="completo" href="https://pay.cakto.com.br/6uov9mj_1585440">Quero o Completo por R$ 37</a><a class="btn ghost" href="#processo">Ver como funciona</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="proc" id="processo" aria-label="Uma cena, da ideia ao episódio">
+ <div class="pin">
+  <div class="glow" id="glow"></div>
+  <div class="wrap">
+   <div class="copy">
+    <h2>Veja uma cena nascer</h2>
+    <ol id="steps">
+     <li><h3>Tudo começa com uma frase</h3><p>Quem é, o que acontece e por que a gente precisa ver o resto.</p></li>
+     <li><h3>O personagem ganha um rosto</h3><p>Uma ficha com ângulos e expressões segura o mesmo rosto na série inteira.</p></li>
+     <li><h3>A frase vira imagem</h3><p>Luz, roupa, cenário e emoção, tudo decidido antes de animar.</p></li>
+     <li><h3>A imagem se mexe</h3><p>Uma ação por vez, com a câmera certa.</p></li>
+     <li><h3>Ele fala</h3><p>Cada personagem tem a sua voz, e a legenda entra junto com a fala.</p></li>
+     <li><h3>O episódio vai para o ar</h3><p>Capa, legenda e um final que pede a próxima parte.</p></li>
+    </ol>
+   </div>
+   <div class="phone" id="phone">
+    <div class="screen">
+     <div class="lay idea" id="l0"><p id="typed">O filho que só ganhava ovo bate na porta de casa com um filé nas mãos.</p></div>
+     <div class="lay face" id="l1"><img src="img/ficha-rosto.jpg" alt="Rosto do Theo"><img src="img/ficha.jpg" alt="Ficha do Theo em vários ângulos"></div>
+     <img class="lay clay" id="l2a" src="img/cena.jpg" alt="">
+     <img class="lay" id="l2" src="img/cena.jpg" alt="Theo na porta com um filé embrulhado para presente">
+     <i class="scan" id="scan"></i>
+     <video class="lay" id="l3" src="img/cena.mp4" poster="img/cena.jpg" muted loop playsinline preload="auto" aria-label="A cena animada"></video>
+     <div class="talk" id="l4"><b id="cap">MÃE!</b><span class="wave" id="wave"></span></div>
+     <div class="post" id="l5"><div><img src="img/avatar.jpg" alt=""><b>studiodotheo.ia</b></div><p>O FILHO ERRADO, Parte 1</p><span>O pai apostou tudo no filho errado.</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+ </div>
+</section>
+
+<div class="films" aria-hidden="true"><div class="film a" id="filmA"></div><div class="film b" id="filmB"></div></div>
+
+<section class="slot" id="ideia">
+ <div class="in">
+  <div class="top"><h2>Sem ideia? Gira.</h2><p>Puxe a alavanca e veja que série sai. Gostou de uma? É sua.</p></div>
+  <div class="machine">
+   <div class="reels" id="reels"><div class="reel"><div></div></div><div class="reel"><div></div></div><div class="reel"><div></div></div></div>
+   <button class="lever" id="spin" type="button"><span></span>Girar</button>
+  </div>
+  <div class="out"><p id="idea" aria-live="polite"></p><button class="btn" id="copy" type="button">Copiar ideia</button></div>
+ </div>
+</section>
+
+<section class="aulas" id="aulas">
+ <div class="in top row"><div><h2>19 aulas, um episódio pronto</h2><p>As aulas são em PDF ilustrado, feitas para ler no celular. Cada uma termina com uma tarefa curta, e no fim o seu episódio de 30 a 60 segundos está montado.</p></div>
+ <div class="arrows"><button type="button" id="prev" aria-label="Módulo anterior">←</button><button type="button" id="next" aria-label="Próximo módulo">→</button></div></div>
+ <ul class="mods" id="mods" tabindex="0" aria-label="Módulos do curso"></ul>
+ <p class="in note">Antes do primeiro módulo tem o “Comece por aqui”, com 3 aulas para montar o perfil da sua série e, se quiser, indicar o curso como afiliado.</p>
+</section>
+
+<section class="serie" id="serie">
+ <div class="in">
+  <div class="txt">
+   <img class="logo" src="img/logo.png" width="660" height="226" alt="O Filho Errado">
+   <h2>Este é o exemplo do curso</h2>
+   <p>Dois filhos, a mesma mesa e pratos diferentes. Ligue o som e assista ao começo da Parte 1.</p>
+   <div class="acts"><a class="btn" href="https://www.instagram.com/studiodotheo.ia/">Ver a série no Instagram</a></div>
+   <img class="fam" src="img/hero.webp" width="1100" height="1234" alt="Theo serve arroz com ovo para o pai, enquanto a mãe sorri ao lado de um filé" loading="lazy">
+  </div>
+  <div class="phone play"><div class="screen"><video id="trecho" src="img/trecho.mp4" poster="img/trecho.jpg" playsinline preload="metadata" aria-label="Trecho da Parte 1 de O Filho Errado"></video><button type="button" id="play"><span></span>Assistir com som</button></div></div>
+ </div>
+</section>
+
+<section class="planos" id="planos">
+ <div class="in">
+  <div class="top"><h2>Escolha o seu plano</h2><p>Você paga uma vez e o acesso é vitalício. O curso é o mesmo nos dois. O Completo já traz os prompts e os roteiros prontos.</p></div>
+  <div class="cards">
+   <article class="plan">
+    <div class="fan two"><img src="img/eb-fichas.jpg" alt="Fichas para preencher"><img src="img/eb-curso.jpg" alt="O curso, 19 aulas"></div>
+    <div><h3>Básico</h3>
+    <p class="price"><small>R$</small>27</p>
+    <ul><li>Curso com 19 aulas em PDF</li><li>Fichas para preencher</li><li>Bônus: como indicar o curso como afiliado</li></ul>
+    <a class="btn" data-buy="basico" href="https://pay.cakto.com.br/pogfn89_1585433">Quero o Básico</a></div>
+   </article>
+   <article class="plan best">
+    <div class="fan"><img src="img/eb-roteiros.jpg" alt="10 roteiros prontos"><img src="img/eb-fichas.jpg" alt="Fichas para preencher"><img src="img/eb-prompts.jpg" alt="96 prompts para copiar"><img src="img/eb-curso.jpg" alt="O curso, 19 aulas"></div>
+    <div><h3>Completo</h3>
+    <p class="price"><small>R$</small>37</p>
+    <ul><li>Curso com 19 aulas em PDF</li><li>Fichas para preencher</li><li><b>96 prompts para copiar</b></li><li><b>10 roteiros prontos</b></li><li>Bônus: como indicar o curso como afiliado</li></ul>
+    <a class="btn red" data-buy="completo" href="https://pay.cakto.com.br/6uov9mj_1585440">Quero o Completo</a></div>
+   </article>
+  </div>
+  <h3 class="exh">Extras para nunca ficar sem história</h3>
+  <p>São opcionais. Você pode marcar na hora de pagar o plano ou comprar separado.</p>
+  <ul class="extras" id="extras"></ul>
+ </div>
+</section>
+
+<section class="faq" id="duvidas">
+ <div class="in">
+  <h2>Antes de comprar</h2>
+  <div>
+   <details open><summary>As aulas são em vídeo?</summary><p>Não. São 19 aulas em PDF ilustrado, com exemplos, tarefas e links para pular direto para cada aula. Você lê no celular e faz junto.</p></details>
+   <details><summary>Preciso saber desenhar ou animar?</summary><p>Não. As imagens e os movimentos são feitos com IA. O seu trabalho é contar a história, pedir do jeito certo e escolher o que ficou bom.</p></details>
+   <details><summary>Vou pagar por outras ferramentas?</summary><p>Provavelmente sim. O curso usa Grok Imagine, ElevenLabs e CapCut. O uso grátis tem limite, e uma série inteira costuma passar dele. Esse valor não está incluído no curso.</p></details>
+   <details><summary>O curso garante seguidores ou dinheiro?</summary><p>Não. Ele ensina a criar e publicar a sua série. O resultado depende da história, da constância e do público.</p></details>
+   <details><summary>Como recebo o acesso?</summary><p>O pagamento é feito pela Cakto, e o acesso chega no e-mail que você usar na compra. Confira se digitou certo.</p></details>
+   <details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias depois da compra para pedir o dinheiro de volta, como garante a lei para compras pela internet. É só escrever para studiodotheoo@gmail.com.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="fim" id="final">
+ <div class="in">
+  <div class="big"><h2>O próximo episódio é o seu</h2>
+  <div class="acts"><a class="btn sun" data-buy="completo" href="https://pay.cakto.com.br/6uov9mj_1585440">Completo por R$ 37</a><a class="btn" data-buy="basico" href="https://pay.cakto.com.br/pogfn89_1585433">Básico por R$ 27</a></div>
+  <div class="social"><p>Acompanhe o Theo</p><a href="https://www.instagram.com/studiodotheo.ia/"><span>Instagram</span>@studiodotheo.ia</a><a href="https://www.tiktok.com/@studiodotheo"><span>TikTok</span>@studiodotheo</a></div></div>
+  <img src="img/theo-retrato.jpg" width="832" height="1248" alt="Retrato do Theo de camiseta preta e corrente prata" loading="lazy">
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <a class="brand" href="#topo"><img src="img/avatar.jpg" alt="" width="42" height="42">Theo Studio</a>
+  <nav aria-label="Rodapé"><a href="https://www.instagram.com/studiodotheo.ia/">Instagram</a><a href="https://www.tiktok.com/@studiodotheo">TikTok</a><a href="mailto:studiodotheoo@gmail.com">studiodotheoo@gmail.com</a></nav>
+  <a class="pontu" href="https://www.instagram.com/upontu.u/"><span>Desenvolvido por</span><img src="img/pontu.svg" width="938" height="220" alt="Pontu"></a>
+ </div>
+</footer>
+
+<a class="sticky" id="sticky" data-buy="completo" href="https://pay.cakto.com.br/6uov9mj_1585440"><span>Curso Completo</span><b>R$ 37</b><i>Comprar</i></a>
+
+<script src="js/three.min.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
