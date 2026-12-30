@@ -31,6 +31,13 @@ $("mods").innerHTML=MODULOS.map(([n,l],i)=>`<li><img src="img/mod${i+1}.jpg" wid
 $("extras").innerHTML=EXTRAS.map(([n,p,i,u])=>`<li><a href="${u}"><img src="img/${i}.jpg" alt="" loading="lazy"><h3>${n}</h3><div>${p}<u>Comprar</u></div></a></li>`).join("");
 $("wave").innerHTML="<i></i>".repeat(22);
 
+/* menu do celular */
+const bar=document.querySelector(".nav"),menu=o=>{bar.classList.toggle("open",o);$("burger").setAttribute("aria-expanded",o);$("burger").setAttribute("aria-label",o?"Fechar menu":"Abrir menu")};
+$("burger").onclick=()=>menu(!bar.classList.contains("open"));
+$("menu").onclick=e=>{if(e.target.closest("a"))menu(false)};
+addEventListener("pointerdown",e=>{if(!bar.contains(e.target))menu(false)});
+addEventListener("keydown",e=>{if(e.key=="Escape"&&bar.classList.contains("open")){menu(false);$("burger").focus()}});
+
 /* filme */
 const frame=i=>`<i style="background-position:${(i%4)*100/3}% ${[4,37,67,97][i>>2]}%"></i>`,order=[0,5,10,3,6,9,12,2,15,8,1,13,4,14,7,11];
 $("filmA").innerHTML=[...order,...order].map(frame).join("");
